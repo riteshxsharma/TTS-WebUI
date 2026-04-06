@@ -24,7 +24,7 @@ import time
 from typing import Optional
 
 from huggingface_hub.utils import CacheNotFound, HFCacheInfo, scan_cache_dir
-from huggingface_hub.commands._cli_utils import ANSI, tabulate
+from huggingface_hub.utils import ANSI, tabulate
 
 from pathlib import Path
 
