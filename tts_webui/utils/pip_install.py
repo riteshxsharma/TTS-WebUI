@@ -1,6 +1,7 @@
 import os
 import re
 import subprocess
+import sys
 
 
 def write_log(output, name, type):
@@ -93,6 +94,8 @@ def _pip_uninstall(package_name, name):
 
 
 def pip_shell(command):
+    # Replace bare "pip" with the current venv's Python executable
+    command = command.replace("pip ", f"{sys.executable} -m pip ", 1)
     process = subprocess.Popen(
         command,
         shell=True,
